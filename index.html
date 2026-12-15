@@ -3,118 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>모두의 AI 정리</title>
+<title>모두의 AI 출시 정리</title>
 <style>
-  :root { --bg:#f7f8fa; --card:#fff; --ink:#1d2330; --muted:#6b7280; --accent:#2563eb; --line:#e5e7eb; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-  header { background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; padding:40px 20px; text-align:center; }
-  header h1 { margin:0 0 8px; font-size:28px; }
-  header p { margin:0; opacity:.9; }
-  main { max-width:900px; margin:0 auto; padding:24px 16px 60px; }
-  nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:24px; }
-  nav button { border:1px solid var(--line); background:var(--card); padding:8px 14px; border-radius:999px; cursor:pointer; font-size:14px; }
-  nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-  section.tab { display:none; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; }
-  section.tab.active { display:block; }
-  h2 { margin-top:0; font-size:20px; }
-  .card { border:1px solid var(--line); border-radius:10px; padding:16px; margin:12px 0; }
-  .card h3 { margin:0 0 6px; font-size:16px; }
-  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:6px; background:#eef2ff; color:#3730a3; margin-right:4px; }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:left; padding:10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; }
-  a { color:var(--accent); }
-  .warn { background:#fff7ed; border-left:4px solid #f97316; padding:10px 14px; border-radius:6px; margin:10px 0; font-size:14px; }
-  .search { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:15px; margin-bottom:16px; }
-  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:24px; }
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202e;--muted:#5f6b7a;--line:#e3e7ee;--blue:#2563eb;--orange:#ea580c;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:#111827;color:#fff;padding:44px 20px 36px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header h1{margin:0 0 6px;font-size:30px}
+header p{margin:0;color:#cbd5e1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.stat{background:#1f2937;border-radius:12px;padding:14px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:#9ca3af}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav button{border:0;background:none;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--muted);white-space:nowrap}
+nav button.on{background:var(--ink);color:#fff}
+.pane{display:none;padding:26px 0 60px}
+.pane.on{display:block}
+h2{font-size:22px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:0;font-size:14px;color:#374151}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;margin-right:4px}
+.tag.gov{background:#ecfdf5;color:#166534}
+.tag.warn{background:#fff7ed;color:#9a3412}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f9fafb;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.tl{position:relative;padding-left:22px;border-left:2px solid var(--line)}
+.tl .it{position:relative;margin:0 0 18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tl .it::before{content:"";position:absolute;left:-30px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.tl .it.done::before{background:var(--green)}
+.tl small{color:var(--muted);font-weight:600}
+.bar{display:grid;grid-template-columns:200px 1fr 46px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{background:#e5e7eb;border-radius:6px;height:18px;overflow:hidden}
+.fill{height:100%;background:var(--blue);border-radius:6px}
+.fill.kr{background:var(--orange)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.search{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:12px;background:#fff}
+.art{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:9px}
+.art a{color:var(--blue);font-weight:600;text-decoration:none;font-size:15px}
+.art .meta{font-size:13px;color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);text-align:center;padding:30px 0;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:700px){.stats,.grid2{grid-template-columns:1fr 1fr}.bar{grid-template-columns:120px 1fr 40px}table{font-size:13px}}
 </style>
 </head>
 <body>
-<header>
+<header><div class="wrap">
   <h1>모두의 AI (모두아이)</h1>
-  <p>2026년 12월 15일 정식 출시 · 정부 지원 · SKT / KT / 카카오 3개 컨소시엄</p>
-</header>
-<main>
-  <nav>
-    <button class="active" data-tab="overview">개요</button>
-    <button data-tab="services">3사 서비스</button>
-    <button data-tab="timeline">일정</button>
-    <button data-tab="budget">예산·유료화</button>
-    <button data-tab="issues">주요 논란</button>
-    <button data-tab="links">참고 기사</button>
-  </nav>
+  <p>2026년 12월 15일 정식 출시 · 정부 지원 · SKT·KT·카카오 3개 컨소시엄</p>
+  <div class="stats">
+    <div class="stat"><b>3개</b><span>컨소시엄 (2대 1 경쟁 선정)</span></div>
+    <div class="stat"><b>2,500억</b><span>내년 정부 예산</span></div>
+    <div class="stat"><b>2,800만명</b><span>생성형 AI를 거의 안 쓰는 국민</span></div>
+    <div class="stat"><b>무료</b><span>기본 챗봇·공공서비스</span></div>
+  </div>
+</div></header>
 
-  <section class="tab active" id="overview">
-    <h2>개요</h2>
-    <p>'모두의 AI'(약칭 모두아이)는 정부가 지원하고 민간이 주도하는 전 국민 대상 AI 에이전트 서비스입니다. 12월 15일 오전 10시부터 무료로 시작했습니다.</p>
-    <div class="card"><h3>국산 모델 사용 의무</h3><p>국산 AI 모델을 50% 이상 사용하고, 타사 국산 모델도 30% 이상 사용해야 합니다. 외산 모델은 정부 지원 대상에서 제외됩니다.</p></div>
-    <div class="card"><h3>대상</h3><p>생성형 AI를 거의 쓰지 않는 국민 약 2,800만명(전체의 55%)을 주요 대상으로 합니다. 전화, 문자, TV, 카카오톡 등 이미 쓰는 수단으로 접근합니다.</p></div>
-    <div class="card"><h3>차별점</h3><p>웹을 직접 조작하는 '컴퓨터 유즈' 방식 대신 공식 API 제휴 방식을 택했습니다. 보안과 신뢰성은 강점이고, 기능 확장 속도는 상대적으로 느릴 수 있습니다.</p></div>
-  </section>
+<nav><div class="wrap">
+  <button class="on" data-t="sum">한눈에 보기</button>
+  <button data-t="cmp">3사 비교</button>
+  <button data-t="tl">일정</button>
+  <button data-t="perf">성능 논란</button>
+  <button data-t="fund">예산·유료화</button>
+  <button data-t="news">기사 모음</button>
+</div></nav>
 
-  <section class="tab" id="services">
-    <h2>3사 서비스 비교</h2>
-    <table>
-      <thead><tr><th>구분</th><th>SKT 에이닷올</th><th>KT 이음큐브</th><th>카카오 톡톡박사</th></tr></thead>
-      <tbody>
-        <tr><th>이용 방법</th><td>전화 1532-1000, 문자, 앱</td><td>지니TV, 전화 100번, 다음, 앱·웹</td><td>카카오톡 친구 목록</td></tr>
-        <tr><th>기반 모델</th><td>A.X K2</td><td>오케스트레이션 (여러 국산 모델)</td><td>카나나, 엑사원</td></tr>
-        <tr><th>주요 기능</th><td>AI가 대신 전화 걸기, 공공 증명서 79종, KTX 예매</td><td>부동산(직방), 쇼핑(무신사), 학습(콴다), 주소 일괄 변경</td><td>KTX 조회·예매, 증명서, 공공시설 예약, 혜택 알림</td></tr>
-        <tr><th>KTX</th><td>예매 가능</td><td>조회만 가능 (결제 내년 초 예정)</td><td>예매 가능</td></tr>
-        <tr><th>향후 계획</th><td>K3 모델 적용, 식당·병원 예약 확대, 에이전트 결제</td><td>이음큐브 2.0 (내년 1분기)</td><td>LG유플러스 전화 서비스 (내년 2월 1일 예정)</td></tr>
-      </tbody>
-    </table>
-  </section>
+<main class="wrap">
 
-  <section class="tab" id="timeline">
-    <h2>일정</h2>
-    <div class="card"><h3>2026.08.18</h3><p>6개 컨소시엄 공모 접수. 네이버클라우드는 불참.</p></div>
-    <div class="card"><h3>2026.08.28</h3><p>SKT·카카오·KT 3개 컨소시엄 선정. B200 GPU 512장 지원. 경쟁률 2대 1.</p></div>
-    <div class="card"><h3>2026.12.14</h3><p>광진구 파이팩토리 출시 행사. 배경훈 부총리와 3사 CEO 참석.</p></div>
-    <div class="card"><h3>2026.12.15</h3><p>정식 출시. 오전 10시 30분께까지 KT·카카오 일부 답변 오류와 검색 제한이 있었고, 이후 정상화.</p></div>
-  </section>
+<section class="pane on" id="sum">
+  <h2>한눈에 보기</h2>
+  <p class="lead">정부가 돈을 대고 민간 3사가 서비스를 만드는 국민용 AI 에이전트입니다. 앱 없이 전화·문자·카카오톡·TV로 쓸 수 있는 것이 특징입니다.</p>
+  <div class="grid2">
+    <div class="box"><h3>무엇을 하나</h3><p>AI에게 "KTX 예매해줘", "주민등록등본 떼줘", "식당에 전화해서 주차 되는지 물어봐줘"처럼 일을 맡기면 AI가 처리합니다. 결제와 개인정보가 얽힌 단계는 이용자가 승인해야 실행됩니다.</p></div>
+    <div class="box"><h3>어떻게 쓰나</h3><p>SKT는 1532-1000 전화 또는 문자, KT는 100번 전화·지니TV·다음, 카카오는 카카오톡 친구 목록의 '톡톡박사'입니다. 전화와 문자는 앱 설치가 필요 없습니다.</p></div>
+    <div class="box"><h3>누가 만드나</h3><p>SKT(에이닷올, 모델 A.X K2), KT(이음큐브, 여러 국산 모델 연결), 카카오(톡톡박사, 카나나·엑사원). 국산 AI 모델을 50% 이상 써야 하고 외산 모델은 정부 지원에서 빠집니다.</p></div>
+    <div class="box"><h3>다른 AI 에이전트와 다른 점</h3><p>피클·뮤즈처럼 웹을 직접 조작하지 않고 코레일 등과 공식 API로 연결합니다. 보안은 나아지지만 연결 가능한 서비스가 늘어나는 속도는 느릴 수 있습니다.</p></div>
+  </div>
+  <p class="note">출처: 과기정통부 보도자료와 2026년 12월 14~15일 언론 보도. 정부 발표 내용과 언론이 확인한 내용을 구분해 표시했습니다.</p>
+</section>
 
-  <section class="tab" id="budget">
-    <h2>예산과 유료화</h2>
-    <div class="card"><h3>내년 예산 2,500억원</h3><p>GPU 인프라 1,700억원, 운영비 300억원(컨소시엄별 100억원), 특화·에이전트 500억원.</p></div>
-    <div class="card"><h3>무료 범위</h3><p>2030년까지 지원 예정. 기본 챗봇과 공공서비스는 무료 유지. 이용량 제한 없음 방향.</p></div>
-    <div class="card"><h3>차등 지원</h3><p>이용자 수, 만족도, 공공서비스 연계 성과에 따라 지원 규모를 나눕니다. 개인정보·보안 문제와 장애는 감점 요인.</p></div>
-    <div class="card"><h3>유료화 가능성</h3><p>이용자에게 높은 부가가치를 주는 특화 서비스는 단계적으로 유료화될 수 있습니다.</p></div>
-  </section>
+<section class="pane" id="cmp">
+  <h2>3사 서비스 비교</h2>
+  <p class="lead">기능은 비슷하지만 들어가는 문이 다릅니다. 어디서 쓰는지가 가장 큰 차이입니다.</p>
+  <table>
+    <thead><tr><th></th><th>SKT 에이닷올</th><th>KT 이음큐브</th><th>카카오 톡톡박사</th></tr></thead>
+    <tbody>
+      <tr><th>들어가는 곳</th><td>전화 1532-1000, 문자, 앱</td><td>지니TV, 전화 100번, 다음, 앱·웹</td><td>카카오톡 친구 목록</td></tr>
+      <tr><th>기반 모델</th><td>A.X K2</td><td>여러 국산 모델을 질문별로 선택</td><td>카나나, 엑사원</td></tr>
+      <tr><th>KTX</th><td>예매 가능</td><td>조회만 가능, 결제는 내년 초 예정</td><td>예매 가능 (카톡 안에서 결제 화면까지)</td></tr>
+      <tr><th>공공 증명서</th><td>79종 발급 (PASS 인증)</td><td>주소 일괄 변경 서비스</td><td>증명서 발급, 공공시설 예약</td></tr>
+      <tr><th>외부 서비스 연동</th><td>라이너(취업), 티맵모빌리티 등</td><td>직방(부동산), 무신사, 콴다, 다음</td><td>LG유플러스, 퓨리오사AI 등 15개 파트너</td></tr>
+      <tr><th>대화 방식</th><td>AI가 대신 전화 걸기 (SKT 가입자 우선)</td><td>TV에 말로 묻고 QR로 폰에서 이어가기</td><td>혜택을 카톡 메시지로 먼저 알림</td></tr>
+      <tr><th>앞으로</th><td>K3 모델 적용, 식당·병원 예약 확대, 에이전트 결제</td><td>내년 1분기 이음큐브 2.0 (선제 제안)</td><td>내년 2월 1일 LG유플러스와 전화 서비스</td></tr>
+    </tbody>
+  </table>
+  <p class="note">KTX 예매 가능 여부와 시점은 12월 14일 행사 시연과 보도 기준입니다. 실제 이용 결과는 출시 후 달라질 수 있습니다.</p>
+</section>
 
-  <section class="tab" id="issues">
-    <h2>주요 논란</h2>
-    <div class="card"><h3>"해외 유료 AI의 90% 성능"</h3><p>정부 발표이지만 평가 기준과 문항이 공개되지 않았습니다. 독립 평가 Artificial Analysis 기준 국산 모델은 8~14점, 클로드 페이블 5.2는 66점입니다. 기업들은 챗GPT 무료 버전 대비 90% 이상이라고 설명하며, 코딩·이미지 생성 등에서는 격차를 인정했습니다.</p></div>
-    <div class="card"><h3>형평성 논란</h3><p>스타트업 피클의 코레일 KTX 예매는 차단된 반면, 모두의 AI 컨소시엄은 API 연동으로 예매가 가능합니다. 정부는 공공 API 개방을 데이터 주권 문제로 보고 단계적으로 접근하겠다고 밝혔습니다.</p></div>
-    <div class="card"><h3>방식 차이</h3><p>피클·뮤즈는 컴퓨터 유즈 방식을 씁니다. 모두의 AI는 API 제휴 방식이라 안전하지만 확장이 느릴 수 있습니다.</p></div>
-    <div class="warn">이용 전 확인: 대화 내용과 개인정보는 서비스 제공사가 관리합니다. AI가 대신 전화하거나 예매한 결과는 직접 확인하세요.</div>
-  </section>
+<section class="pane" id="tl">
+  <h2>일정</h2>
+  <p class="lead">공모부터 출시까지 4개월 남짓 걸렸습니다.</p>
+  <div class="tl">
+    <div class="it done"><small>2026.08.18</small><br>6개 컨소시엄 공모 접수 (네이버클라우드는 불참, LG 계열은 카카오 컨소시엄에 합류)</div>
+    <div class="it done"><small>2026.08.28</small><br>SKT·카카오·KT 3개 컨소시엄 선정. 올해 엔비디아 B200 GPU 512장 지원. 경쟁률 2대 1</div>
+    <div class="it done"><small>2026.09 ~ 11월</small><br>협약 체결, 베타 서비스 (보도 기준 세부 내용은 확인 못 함)</div>
+    <div class="it done"><small>2026.12.01</small><br>배경훈 부총리, 국무회의에서 "해외 유료 AI의 90% 수준" 발언</div>
+    <div class="it done"><small>2026.12.14</small><br>광진구 파이팩토리 출시 행사. 3사 CEO와 300여명 참석</div>
+    <div class="it done"><small>2026.12.15 오전 10시</small><br>정식 출시. 10시 30분께까지 KT 이음큐브와 카카오 톡톡박사에서 답변 오류·검색 제한이 있었고, 이후 정상화. SKT는 이런 현상이 없었다고 보도됨</div>
+    <div class="it"><small>2026.12.15 ~ 30일</small><br>국민체험단 운영 (감정사: 정확성·편향성 점검 / 칭찬왕: 활용 사례 발굴)</div>
+    <div class="it"><small>2027년 2월 1일</small><br>카카오·LG유플러스 전화 서비스 출시 예정</div>
+  </div>
+</section>
 
-  <section class="tab" id="links">
-    <h2>참고 기사</h2>
-    <ul>
-      <li>디일렉 '모두의AI 15일 전국민 서비스' (12.14) <a href="https://www.thelec.kr/news/articleView.html?idxno=66814" target="_blank" rel="noopener">link</a></li>
-      <li>아주경제 '카톡으로 KTX 예매 순식간…모두의 AI 써보니' (12.14) <a href="https://www.ajunews.com/view/20261214131919834" target="_blank" rel="noopener">link</a></li>
-      <li>서울신문 '전국민 무료 AI 비서 모두아이 나왔다' (12.15) <a href="https://www.seoul.co.kr/news/economy/2026/12/15/20261215001005" target="_blank" rel="noopener">link</a></li>
-      <li>아이뉴스24 정부 일문일답 (12.14) <a href="https://www.inews24.com/v/2037256" target="_blank" rel="noopener">link</a></li>
-      <li>디일렉 '해외 평가서 KT 11점, SKT 9점인데... 90% 성능 진짜?' (12.2) <a href="https://www.thelec.kr/news/articleView.html?idxno=66272" target="_blank" rel="noopener">link</a></li>
-      <li>연합뉴스 '모두의 AI 첫날부터 일부 차질' (12.15) <a href="https://www.yna.co.kr/view/AKR20261215072200017" target="_blank" rel="noopener">link</a></li>
-      <li>연합뉴스 '6곳 경쟁한 모두의 AI…SKT·카카오·KT 최종 선정' (8.28) <a href="https://www.yna.co.kr/view/AKR20260828050100017" target="_blank" rel="noopener">link</a></li>
-      <li>공식 누리집 <a href="https://ai4all.go.kr" target="_blank" rel="noopener">ai4all.go.kr</a></li>
-    </ul>
-  </section>
+<section class="pane" id="perf">
+  <h2>성능 논란: "해외 유료 AI의 90%"는 맞나?</h2>
+  <p class="lead">정부와 3사는 자체 평가로 무료 챗GPT 대비 90% 이상이라고 밝혔습니다. 하지만 독립 평가 지표에서는 격차가 큽니다.</p>
+  <div class="box" style="margin-bottom:14px">
+    <h3>Artificial Analysis 인텔리전스 인덱스 (100점 만점, 2026.12.2 기준)</h3>
+    <div class="bar"><span>클로드 페이블 5.2</span><div class="track"><div class="fill" style="width:66%"></div></div><b>66</b></div>
+    <div class="bar"><span>솔라 프로 4 (업스테이지)</span><div class="track"><div class="fill kr" style="width:14%"></div></div><b>14</b></div>
+    <div class="bar"><span>믿음 K 3.0 프로 (KT)</span><div class="track"><div class="fill kr" style="width:11%"></div></div><b>11</b></div>
+    <div class="bar"><span>A.X-K2 (SKT)</span><div class="track"><div class="fill kr" style="width:9%"></div></div><b>9</b></div>
+    <div class="bar"><span>K-엑사원 (LG AI연구원)</span><div class="track"><div class="fill kr" style="width:8%"></div></div><b>8</b></div>
+    <p class="note">주의: 이 점수는 모델 자체의 점수입니다. 서비스는 여러 모델과 검색을 섞어 쓰므로 서비스 품질과 1:1로 같지 않습니다. 12월 7일 디일렉 기사에서는 클로드 페이블 5.2를 65점으로 보도했습니다.</p>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3><span class="tag warn">비판</span>평가 근거가 공개되지 않음</h3><p>"90%"의 비교 대상, 평가 문항, 채점 기준이 공개되지 않았습니다. 이건수 다음 대표만 약 1,000문항을 Claude로 채점했다고 밝혔습니다. 코딩과 이미지 생성은 격차를 인정했습니다.</p></div>
+    <div class="box"><h3><span class="tag warn">비판</span>KT 모델은 장황함</h3><p>Artificial Analysis는 KT 믿음 K 3.0 프로가 평가 중 생성한 토큰이 비교 대상 중앙값의 약 4배였다고 지적했습니다.</p></div>
+    <div class="box"><h3><span class="tag gov">정부 입장</span>지표는 점수보다 이용자 선택</h3><p>이용자 수, 만족도, 공공서비스 연계를 기준으로 지원 규모를 차등하겠다는 방침입니다.</p></div>
+    <div class="box"><h3><span class="tag gov">정부 입장</span>품질은 이용자 피드백으로 개선</h3><p>국민체험단과 오류 신고 보상을 통해 서비스를 고도화하겠다고 밝혔습니다.</p></div>
+  </div>
+</section>
+
+<section class="pane" id="fund">
+  <h2>예산과 유료화</h2>
+  <p class="lead">무료 범위와 유료화 가능성이 함께 있습니다. 보도 기준으로 정리했습니다.</p>
+  <table>
+    <thead><tr><th>항목</th><th>내용</th><th>구분</th></tr></thead>
+    <tbody>
+      <tr><td>내년 예산 2,500억원</td><td>GPU 등 인프라 1,700억 / 운영비 300억 (컨소시엄당 100억) / 특화 서비스·에이전트 500억</td><td><span class="tag gov">정부 발표</span></td></tr>
+      <tr><td>지원 기간</td><td>2030년까지 지원 이어감</td><td><span class="tag gov">정부 발표</span></td></tr>
+      <tr><td>기본 챗봇·공공서비스</td><td>무료, 이용량 제한 없는 방향</td><td><span class="tag gov">정부 발표</span></td></tr>
+      <tr><td>특화 서비스</td><td>이용자에게 높은 가치를 주는 기능은 단계적으로 유료화 가능</td><td><span class="tag">보도 기준</span></td></tr>
+      <tr><td>차등 지원 기준</td><td>이용자 수, 만족도, 공공서비스 연계는 가점. 개인정보·보안 문제와 장애는 감점</td><td><span class="tag">보도 기준, 세부 지표는 협의 중</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="pane" id="news">
+  <h2>기사 모음</h2>
+  <p class="lead">제목을 검색하거나 날짜순으로 훑어볼 수 있습니다.</p>
+  <input class="search" id="q" placeholder="키워드 검색 (예: 피클, 90%, KTX, 첫날)">
+  <div id="list"></div>
+</section>
+
 </main>
-<footer>출처: 각 언론 보도 및 과기정통부 자료 기반 정리 (2026.12.15)</footer>
+
+<div class="wrap foot">출처: 과학기술정보통신부 보도자료 및 언론 보도 (2026.8~12). 이 페이지는 기사 원문을 그대로 옮긴 것이 아니라 정리한 내용입니다. 서비스 이용 전 공식 누리집(ai4all.go.kr)을 확인하세요.</div>
+
 <script>
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('section.tab').forEach(s => s.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-    });
-  });
+const news = [
+ ["2026-12-15","연합뉴스","'모두의 AI' 첫날부터 일부 차질…KT·카카오 서비스 한때 문제","https://www.yna.co.kr/view/AKR20261215072200017"],
+ ["2026-12-15","서울신문","전국민 무료 AI 비서 '모두아이' 나왔다","https://www.seoul.co.kr/news/economy/2026/12/15/20261215001005"],
+ ["2026-12-14","아주경제","카톡으로 KTX 예매 '순식간'…베일 벗은 '모두의 AI' 써보니","https://www.ajunews.com/view/20261214131919834"],
+ ["2026-12-14","서울경제","앱 없어도 전화·문자로…KTX 예매부터 증명서 발급까지 다 된다","https://www.sedaily.com/article/20126595"],
+ ["2026-12-14","디지털데일리","'모두의AI 3사, 이용률 경쟁 본격화…CUA는 위험부담↑' [일문일답]","https://www.ddaily.co.kr/m/page/view/2026121417204021848"],
+ ["2026-12-14","연합뉴스","정부 '외부 AI에 공공서비스 개방, 데이터 주권 등 고려해 신중'","https://www.yna.co.kr/view/AKR20261214155900017"],
+ ["2026-12-14","아이뉴스24","정부 '모두의AI, 이용자수·만족도 따라 차등 지원⋯보안 문제 땐 감점' [일문일답]","https://www.inews24.com/v/2037256"],
+ ["2026-12-14","정보통신신문","'모두의 AI' 2030년까지 지원…기본 서비스 무료 유지","https://www.koit.co.kr/news/articleView.html?idxno=210427"],
+ ["2026-12-14","디일렉","전화·TV·카톡으로 AI 쓴다…'모두의AI' 15일 전국민 서비스","https://www.thelec.kr/news/articleView.html?idxno=66814"],
+ ["2026-12-14","뉴스트리","'모두의 AI' 15일 출격…SKT·KT·카카오 '뭐가 다를까'","https://www.newstree.kr/article/view/ntr202612140013"],
+ ["2026-12-14","위키트리","모두의 AI 15일 무료 시작…KTX 예매는 SKT·카카오, KT는 조회만 가능","https://www.wikitree.co.kr/articles/1183186"],
+ ["2026-12-12","디지털데일리","韓 '국민 AI비서' 자리 선점나선 글로벌 기업들…'모두의AI' 운명은","https://www.ddaily.co.kr/page/view/2026121118493780923"],
+ ["2026-12-11","ZDNet Korea","[시론] 모두의 AI가 성공해야 하는 이유","https://zdnet.co.kr/view/?no=20261211114510"],
+ ["2026-12-11","IT조선","피클·뮤즈는 우군 넓히는데…'모두의 AI' 경쟁력은","https://it.chosun.com/news/articleView.html?idxno=3000000003089"],
+ ["2026-12-07","디일렉","[기자수첩] 믿기 어려운 '모두의 AI' 성적표","https://www.thelec.kr/news/articleView.html?idxno=66454"],
+ ["2026-12-04","뉴시스","'모두의AI는 허용하고 피클만 막나?'…정부, AI 공정경쟁도 살핀다","http://www.newsis.com/view/NISX20261204_0003896465"],
+ ["2026-12-02","디일렉","해외 평가서 KT 11점, SKT 9점인데...'모두의 AI' 90% 성능 진짜?","https://www.thelec.kr/news/articleView.html?idxno=66272"],
+ ["2026-11-16","경향신문","'모두의 AI' 출시 목전 치고나온 '피클'…적극성 놀랍지만 보안·통제 우려도","https://www.khan.co.kr/article/202611161800001"],
+ ["2026-08-28","연합뉴스","6곳 경쟁한 '모두의 AI'…SKT·카카오·KT 최종 선정","https://www.yna.co.kr/view/AKR20260828050100017"],
+ ["2026-08-18","아시아경제","전국민 무료 '모두의 AI'에 SKT·KT·카카오 등 6개사 참여","https://view.asiae.co.kr/article/2026081818272423829"]
+];
+function render(q){
+  const k=q.trim().toLowerCase();
+  const rows=news.filter(n=>!k||(n[2]+n[1]).toLowerCase().includes(k));
+  document.getElementById('list').innerHTML=rows.map(n=>
+    '<div class="art"><a href="'+n[3]+'" target="_blank" rel="noopener">'+n[2]+'</a><div class="meta">'+n[0]+' · '+n[1]+'</div></div>'
+  ).join('')||'<p class="note">검색 결과가 없습니다.</p>';
+}
+render('');
+document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');window.scrollTo(0,0);
+}));
 </script>
 </body>
 </html>
